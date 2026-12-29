@@ -56,6 +56,11 @@ Governance, Roadmap, Security) + `+_Sidebar+` (PR #19).
 
 === Changed
 
+* *Breaking for existing installs:* `+ViableSystems+` and
+`+SoftwareSovereign+` are re-registered at `+0.1.1+` under UUIDv8
+identifiers. A Manifest that pins an old UUID no longer resolves: run
+`+Pkg.rm+` and then `+Pkg.add+` of the same name
+(`+docs/decisions/0004-uuidv8-remint-viablesystems-softwaresovereign.adoc+`).
 * *Breaking for existing installs:* ten packages are re-registered under
 fresh UUIDv8 identifiers, each at a patch bump: `+HardwareResilience+`,
 `+SiliconCore+`, `+ZeroProb+`, `+QuantumCircuit+`, `+ShellIntegration+`,
@@ -76,6 +81,8 @@ single canonical Markdown file (PR #19).
 
 === Removed
 
+* Registry: `+ViableSystems v0.1.0+` and `+SoftwareSovereign v0.1.0+`,
+registered under the retired version 4 UUIDs (ADR 0004).
 * Registry: `+InvestigativeJournalist v0.1.0+`
 (`+379a7c0a-3675-4b32-b948-cb4760c6e442+`). Its dependencies named the
 retired Causals and ZeroProb UUIDs. Use `+InvestigativeJournalism+`.
