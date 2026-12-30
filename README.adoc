@@ -84,9 +84,9 @@ pkg> add SMTLib
 | SiliconCore | 0.1.1 | Silicon design and analysis
 | Skein | 0.1.0 | Skein hash function
 | SMTLib | 0.2.1 | SMT-LIB solver interface
-| SoftwareSovereign | 0.1.0 | Software sovereignty analysis
+| SoftwareSovereign | 0.1.1 | Software sovereignty analysis
 | TradeUnionism | 0.1.0 | Labour rights data analysis
-| ViableSystems | 0.1.0 | Viable Systems Model (VSM) implementation
+| ViableSystems | 0.1.1 | Viable Systems Model (VSM) implementation
 | ViperPkg | 0.1.1 | Julia bindings for the `julia-the-viper` Viper language
 | ZeroProb | 0.1.1 | Zero-probability event analysis
 |===

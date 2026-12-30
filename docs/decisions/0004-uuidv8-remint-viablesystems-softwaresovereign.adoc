@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Owner: Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+// Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+= ADR 0004: Re-mint the ViableSystems and SoftwareSovereign UUIDs as UUIDv8
+:toc: preamble
+
+* Status: proposed (accepted when the BDFL merges the PR that carries it)
+* Date: 2026-12-29
+* Deciders: BDFL (Jonathan D.A. Jewell). Ruling D320 of 2026-10-07 (estate
+  UUIDv8) and the decision of 2026-12-29 to apply it to these two packages
+
+== Context
+
+ViableSystems and SoftwareSovereign were registered here at `0.1.0` under
+random version 4 UUIDs. Neither is registered in General. ADR-008 in
+`metadatastician/standards`, as amended by ruling D320, requires such a package
+to be re-minted as version 8. The strict UUID check fails until it is.
+
+Both packages are being prepared for General. A UUID cannot change once a
+package is registered there, so the change has to come first.
+
+ADR 0002 set the procedure for this registry: a removal plus a new
+registration, at a patch bump, with an ADR.
+
+== Decision
+
+1. Remove both old UUID bindings and the `0.1.0` version under each.
+2. Register both packages again, with the same names and paths, under the
+   UUIDs in the table.
+3. Mint the UUIDs as ADR-008 *profile C*, in the domain
+   `julia-package-identity`, from the name `github.com/<owner>/<name>`. ADR 0002
+   used profile T. That domain was added to the ADR-008 register afterwards,
+   on 2026-10-15, for this purpose. ADR 0002's UUIDs do not change.
+4. Generate the entries with RegistryTools v2.4.3, as in ADR 0002.
+   `Registry.toml` keeps its existing order, so only two lines change.
+
+[cols="2,4,1,4,1,3",options="header"]
+|===
+| Package | Old UUID (removed) | Old version | New UUID | New version | Registered tree (`git-tree-sha1`)
+
+| ViableSystems | `a6c07668-559f-42e4-88f9-b00ef4c02498` | 0.1.0 | `326a1315-55ce-8d6b-8503-750a4f6c26cc` | 0.1.1 | `160d0c4967ddabe9e753c1cb661390ace68caa9b`
+| SoftwareSovereign | `cc72cefe-1ea1-4255-93cd-1af1078aa475` | 0.1.0 | `578fbd4b-7ab3-84e1-a3f5-615f80086c50` | 0.1.1 | `a84a31171a48d858e672ede7cbdfe713bb915652`
+|===
+
+The ViableSystems tree is commit `bf28ddf` on its `main`
+(`hyperpolymath/ViableSystems.jl#52`). The SoftwareSovereign tree is the head of
+`hyperpolymath/SoftwareSovereign.jl#48`.
+
+== Alternatives considered
+
+* *Keep the version 4 UUIDs with an exemption.* Rejected by the owner. The
+  exemption would become permanent on registration in General.
+* *Move the old versions to the new UUIDs.* Rejected, for the reason in ADR
+  0002: their source trees declare the old UUIDs.
+
+== Consequences
+
+* **Existing installs break once.** A Manifest that pins an old UUID no longer
+  resolves against this registry. Run `Pkg.rm` and then `Pkg.add` of the same
+  name.
+* This merges only after `hyperpolymath/SoftwareSovereign.jl#48`. If the root
+  tree of its squash commit differs from the table, regenerate that entry first.
+* No other package in this registry depends on either package.
+  `Hyperpolymath.jl`, which is not registered here, depends on both and needs
+  the new UUIDs after this merges.
+* `v0.1.1` tags are cut at the registered commits after this merges.
+
+'''
+
+Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath). Licensed under
+CC-BY-SA-4.0.
