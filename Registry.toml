@@ -15,7 +15,7 @@ f4857c2c-646e-44f8-8901-46c9ace85fa6 = { name = "BowtieRisk", path = "B/BowtieRi
 e3663be0-4771-44aa-b6d0-43b3a6d82e58 = { name = "Cladistics", path = "C/Cladistics" }
 8d2f3e70-4c6b-5e9c-a3d1-2f8e9c0b1d2e = { name = "Cliodynamics", path = "C/Cliodynamics" }
 6c8e9c60-3b5a-4d8b-9f2a-1e7f8a9b0c1d = { name = "Cliometrics", path = "C/Cliometrics" }
-a8ca608b-856a-4215-8c3d-f9ffd1705524 = { name = "EchoTypes", path = "E/EchoTypes" }
+51d4860c-c9a6-8cc4-b14a-2f2d2318991e = { name = "EchoTypes", path = "E/EchoTypes" }
 eb535ea2-a284-4d5f-a499-9e884733dc08 = { name = "Exnovation", path = "E/Exnovation" }
 01a11d29-d88f-83f4-a10e-468e4f4e9669 = { name = "FirmwareAudit", path = "F/FirmwareAudit" }
 01ec8bc2-77c0-4797-a5fe-db76a6b99454 = { name = "HackenbushGames", path = "H/HackenbushGames" }
