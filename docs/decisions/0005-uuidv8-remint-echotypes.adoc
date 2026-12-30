@@ -53,8 +53,7 @@ of this registry move from `0.2.0` to `0.4.1` and gain what those two added.
   name.
 * This merges only after the EchoTypes.jl pull request. If the root tree of its
   squash commit differs from the table, regenerate this entry first.
-* No other package in this registry depends on EchoTypes. `hyperpolymath/echobox`
-  does, through a pinned Manifest, and has its own pull request.
+* No other package in this registry depends on EchoTypes.
 * The `v0.4.1` tag is cut at the registered commit after this merges.
 
 '''
