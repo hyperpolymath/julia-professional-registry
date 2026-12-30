@@ -1,4 +1,4 @@
-["0.1.0"]
+[0]
 BowtieRisk = "f4857c2c-646e-44f8-8901-46c9ace85fa6"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
@@ -7,7 +7,7 @@ Exnovation = "eb535ea2-a284-4d5f-a499-9e884733dc08"
 GeoInterface = "cf35fbd7-0cd7-5166-be24-54bfbe79505f"
 JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
 LibGEOS = "a90b1aa1-3769-5649-ba7e-abc5a9d163eb"
-PRComms = "2dde2a48-bffb-456d-9be4-0a16c25066d3"
+PRComms = "8040f7bf-c3f3-850c-90d5-1a4ef1162cb8"
 SQLite = "0aa819cd-b072-5ff4-a722-6bc24af294d9"
 Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
