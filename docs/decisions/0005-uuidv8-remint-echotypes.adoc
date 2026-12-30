@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Owner: Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+// Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+= ADR 0005: Re-mint the EchoTypes UUID as UUIDv8
+:toc: preamble
+
+* Status: proposed (accepted when the BDFL merges the PR that carries it)
+* Date: 2026-12-30
+* Deciders: BDFL (Jonathan D.A. Jewell). Ruling D320 of 2026-10-07 (estate
+  UUIDv8) and the decision of 2026-12-30 to apply it to EchoTypes
+
+== Context
+
+EchoTypes was registered here at `0.1.0` and `0.2.0` under a version 4 UUID. It
+is not registered in General. ADR-008 in `metadatastician/standards`, as amended
+by ruling D320, requires such a package to be re-minted as version 8.
+
+EchoTypes is being prepared for General, where a UUID cannot change once it is
+registered. The change has to come first.
+
+== Decision
+
+1. Follow ADR 0002: remove the old UUID binding and both versions under it, then
+   register the package again with the same name and path, at a patch bump.
+2. Mint the UUID as ADR-008 profile C, in the domain `julia-package-identity`,
+   from the name `github.com/hyperpolymath/EchoTypes.jl`.
+3. Generate the entry with RegistryTools v2.4.3. The comment lines already in
+   `Package.toml` and `Deps.toml` are kept.
+
+[cols="2,4,2,4,1,3",options="header"]
+|===
+| Package | Old UUID (removed) | Old versions | New UUID | New version | Registered tree (`git-tree-sha1`)
+
+| EchoTypes | `a8ca608b-856a-4215-8c3d-f9ffd1705524` | 0.1.0, 0.2.0 | `51d4860c-c9a6-8cc4-b14a-2f2d2318991e` | 0.4.1 | `d1bce71dc22daca7e3b6d1274032e8475d35dd7d`
+|===
+
+The tree is the head of the EchoTypes.jl pull request that makes the same change.
+The patch bump is from `0.4.0`, the last version in the package's own
+`Project.toml`. Versions `0.3.0` and `0.4.0` were never registered here, so users
+of this registry move from `0.2.0` to `0.4.1` and gain what those two added.
+
+== Alternatives considered
+
+* *Keep the version 4 UUID with an exemption.* Rejected by the owner. The
+  exemption would become permanent on registration in General.
+* *Move the old versions to the new UUID.* Rejected, for the reason in ADR 0002:
+  their source trees declare the old UUID.
+
+== Consequences
+
+* **Existing installs break once.** A Manifest that pins the old UUID no longer
+  resolves against this registry. Run `Pkg.rm` and then `Pkg.add` of the same
+  name.
+* This merges only after the EchoTypes.jl pull request. If the root tree of its
+  squash commit differs from the table, regenerate this entry first.
+* No other package in this registry depends on EchoTypes. `hyperpolymath/echobox`
+  does, through a pinned Manifest, and has its own pull request.
+* The `v0.4.1` tag is cut at the registered commit after this merges.
+
+'''
+
+Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath). Licensed under
+CC-BY-SA-4.0.
