@@ -51,7 +51,7 @@ pkg> add SMTLib
 | Cladistics | 0.1.0 | Phylogenetic cladistic analysis
 | Cliodynamics | 0.1.0 | Mathematical modelling of historical dynamics
 | Cliometrics | 0.1.0 | Quantitative historical economics
-| EchoTypes | 0.2.0 | Echo-types runtime — companion to the nextgen-languages Echo type system
+| EchoTypes | 0.4.1 | Echo-types runtime — companion to the nextgen-languages Echo type system
 | Exnovation | 0.1.0 | Technology phase-out analysis
 | FirmwareAudit | 0.1.1 | Firmware integrity auditing
 | HackenbushGames | 0.1.0 | Combinatorial game theory (Hackenbush)

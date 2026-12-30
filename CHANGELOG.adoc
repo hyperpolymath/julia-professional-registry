@@ -83,6 +83,11 @@ single canonical Markdown file (PR #19).
 
 * Registry: `+ViableSystems v0.1.0+` and `+SoftwareSovereign v0.1.0+`,
 registered under the retired version 4 UUIDs (ADR 0004).
+* Registry: `+EchoTypes v0.1.0+` and `+v0.2.0+`, registered under a retired
+version 4 UUID. *Breaking for existing installs:* EchoTypes is re-registered at
+`+0.4.1+` under UUIDv8 `+51d4860c-c9a6-8cc4-b14a-2f2d2318991e+`. Run `+Pkg.rm+` and
+then `+Pkg.add+` of the same name
+(`+docs/decisions/0005-uuidv8-remint-echotypes.adoc+`).
 * Registry: `+InvestigativeJournalist v0.1.0+`
 (`+379a7c0a-3675-4b32-b948-cb4760c6e442+`). Its dependencies named the
 retired Causals and ZeroProb UUIDs. Use `+InvestigativeJournalism+`.
