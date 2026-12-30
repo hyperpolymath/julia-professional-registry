@@ -56,6 +56,12 @@ Governance, Roadmap, Security) + `+_Sidebar+` (PR #19).
 
 === Changed
 
+* *Breaking for existing installs:* `+PRComms+`, `+PostDisciplinary+`,
+`+JuliaForChildren+`, `+TradeUnionism+` and `+JuliaPackageSpitter+` are
+re-registered at `+0.1.1+` under UUIDv8 identifiers. This also ships the
+fixes that the first four need to load. A Manifest that pins an old UUID
+no longer resolves: run `+Pkg.rm+` and then `+Pkg.add+` of the same name
+(`+docs/decisions/0005-uuidv8-remint-five-packages.adoc+`).
 * *Breaking for existing installs:* `+ViableSystems+` and
 `+SoftwareSovereign+` are re-registered at `+0.1.1+` under UUIDv8
 identifiers. A Manifest that pins an old UUID no longer resolves: run
@@ -81,6 +87,9 @@ single canonical Markdown file (PR #19).
 
 === Removed
 
+* Registry: `+v0.1.0+` of `+PRComms+`, `+PostDisciplinary+`,
+`+JuliaForChildren+`, `+TradeUnionism+` and `+JuliaPackageSpitter+`,
+registered under the retired version 4 UUIDs (ADR 0005).
 * Registry: `+ViableSystems v0.1.0+` and `+SoftwareSovereign v0.1.0+`,
 registered under the retired version 4 UUIDs (ADR 0004).
 * Registry: `+InvestigativeJournalist v0.1.0+`

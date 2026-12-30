@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Owner: Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+// Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+= ADR 0005: Re-register five packages under UUIDv8
+:toc: preamble
+
+* Status: proposed (accepted when the BDFL merges the PR that carries it)
+* Date: 2026-12-30
+* Deciders: BDFL (Jonathan D.A. Jewell). Ruling D320 of 2026-10-07 (estate
+  UUIDv8) and the decision of 2026-12-30 to re-register these five packages
+
+== Context
+
+PRComms, PostDisciplinary, JuliaForChildren and TradeUnionism were registered
+here at `0.1.0` under random version 4 UUIDs. On 2026-12-29 none of the four
+loaded at that version on Julia 1.10.14. The causes are
+undeclared dependencies, a missing definition, and a TradeUnionism tree that
+still used its old name, `TradeUnionist`. All four pass their tests from `main`
+(TradeUnionism with PRComms `main`), but nothing newer was registered.
+
+JuliaPackageSpitter was registered at `0.1.0` under a version 4 UUID. Its
+`main` moved to a version 8 UUID at `0.1.1`, which was never registered, so
+nothing can depend on it under the UUID it now declares.
+
+None of the five is registered in General. ADR-008 in
+`metadatastician/standards`, as amended by ruling D320, requires such packages
+to use version 8 UUIDs.
+
+== Decision
+
+1. Remove the five old UUID bindings and the `0.1.0` version under each.
+2. Register the five packages again, with the same names and paths, at `0.1.1`
+   under the UUIDs in the table. This ships the fixes and the new identity in
+   one step, so users change over once.
+3. Mint the UUIDs as in ADR 0004: ADR-008 *profile C*, domain
+   `julia-package-identity`, name `github.com/<owner>/<name>` of the hosting
+   repository. JuliaForChildren is hosted in `JuliaKids.jl`, so its name is
+   `github.com/hyperpolymath/JuliaKids.jl`.
+4. Require PRComms `0.1.1` or later in TradeUnionism, under its new UUID.
+5. Generate the entries with RegistryTools v2.4.3. `Registry.toml` keeps its
+   existing order, so only five lines change.
+
+[cols="2,4,4,3",options="header"]
+|===
+| Package | Old UUID (removed, 0.1.0) | New UUID (0.1.1) | Registered tree (`git-tree-sha1`)
+
+| PRComms | `2dde2a48-bffb-456d-9be4-0a16c25066d3` | `8040f7bf-c3f3-850c-90d5-1a4ef1162cb8` | `4e3f8afc106df8e0762dd67a404534df7354c6eb`
+| PostDisciplinary | `f1a9a0dc-9df1-4c08-8f01-4f9031796370` | `7fe44824-83bb-8863-a64f-843a051b2c73` | `54c95ca821ebf627d596be170dcda27897049e32`
+| JuliaForChildren | `c1c96f90-3ae4-433d-aa60-06e66792fdf1` | `45d5799a-948f-8b74-b889-6acfbf6fb8f4` | `07084fc64d3a94c6c8c1a55beda8abb3368c06ad`
+| TradeUnionism | `28827ff7-c05d-49d1-8ea0-4ff47f2d6875` | `8e4861a0-b6f6-84cb-8c0c-93767d8d2022` | `21dd21ddddd21df39add38bb1828c169be161a09`
+| JuliaPackageSpitter | `772df90b-d426-497b-8682-0a765d4f8c0b` | `81dd1219-803c-8eeb-85ea-39cf86282952` | `4b4c7b71fdbafc3908f46e57ffd90ed8247ee096`
+|===
+
+The JuliaPackageSpitter tree is commit `0870319` on its `main`. The other four
+are the heads of the package pull requests listed under Consequences.
+
+== Alternatives considered
+
+* *Register the fixed versions under the old UUIDs and change the UUIDs later.*
+  Rejected by the owner. It would break existing installs a second time.
+* *Move the old versions to the new UUIDs.* Rejected, for the reason in ADR
+  0002: their source trees declare the old UUIDs.
+
+== Consequences
+
+* **Existing installs break once.** A Manifest that pins an old UUID no longer
+  resolves against this registry. Run `Pkg.rm` and then `Pkg.add` of the same
+  name.
+* This merges only after the four package pull requests:
+  `hyperpolymath/PRComms.jl#93` first, then
+  `hyperpolymath/TradeUnionism.jl#81`, whose CI installs PRComms from `main`;
+  and, in any order, `hyperpolymath/PostDisciplinary.jl#86` and
+  `hyperpolymath/JuliaKids.jl#83`.
+  If the root tree of a squash commit differs from the table, regenerate that
+  entry first.
+* TradeUnionism is the only package in this registry that depends on another of
+  the five. `Hyperpolymath.jl`, which is not registered here, depends on all
+  five and needs the new UUIDs after this merges.
+* `v0.1.1` tags are cut at the registered commits after this merges.
+
+'''
+
+Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath). Licensed under
+CC-BY-SA-4.0.
