@@ -45,8 +45,8 @@ to use version 8 UUIDs.
 | Package | Old UUID (removed, 0.1.0) | New UUID (0.1.1) | Registered tree (`git-tree-sha1`)
 
 | PRComms | `2dde2a48-bffb-456d-9be4-0a16c25066d3` | `8040f7bf-c3f3-850c-90d5-1a4ef1162cb8` | `4e3f8afc106df8e0762dd67a404534df7354c6eb`
-| PostDisciplinary | `f1a9a0dc-9df1-4c08-8f01-4f9031796370` | `7fe44824-83bb-8863-a64f-843a051b2c73` | `54c95ca821ebf627d596be170dcda27897049e32`
-| JuliaForChildren | `c1c96f90-3ae4-433d-aa60-06e66792fdf1` | `45d5799a-948f-8b74-b889-6acfbf6fb8f4` | `07084fc64d3a94c6c8c1a55beda8abb3368c06ad`
+| PostDisciplinary | `f1a9a0dc-9df1-4c08-8f01-4f9031796370` | `7fe44824-83bb-8863-a64f-843a051b2c73` | `959169a1bc220ef071cce2a4d30aae327810b6f1`
+| JuliaForChildren | `c1c96f90-3ae4-433d-aa60-06e66792fdf1` | `45d5799a-948f-8b74-b889-6acfbf6fb8f4` | `6baaef9f174e2c37aac9d4a00a393ef290725beb`
 | TradeUnionism | `28827ff7-c05d-49d1-8ea0-4ff47f2d6875` | `8e4861a0-b6f6-84cb-8c0c-93767d8d2022` | `21dd21ddddd21df39add38bb1828c169be161a09`
 | JuliaPackageSpitter | `772df90b-d426-497b-8682-0a765d4f8c0b` | `81dd1219-803c-8eeb-85ea-39cf86282952` | `4b4c7b71fdbafc3908f46e57ffd90ed8247ee096`
 |===
